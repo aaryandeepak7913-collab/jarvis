@@ -8,7 +8,7 @@ import java.nio.ByteBuffer
 import java.nio.ByteOrder
 
 /** openWakeWord pipeline: 1280-sample chunks -> mel -> embedding -> wake model score. */
-class WakeWordDetector(ctx: Context, model: String = "hey_jarvis_v0.1.onnx") {
+class WakeWordDetector(private val ctx: Context, model: String = "hey_jarvis_v0.1.onnx") {
     private val env = OrtEnvironment.getEnvironment()
     private fun load(n: String) = env.createSession(ctx.assets.open(n).readBytes())
     private val mel = load("melspectrogram.onnx")
