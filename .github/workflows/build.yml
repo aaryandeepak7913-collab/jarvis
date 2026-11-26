@@ -17,7 +17,7 @@ jobs:
           cd app/src/main/assets
           B=https://github.com/dscripka/openWakeWord/releases/download/v0.5.1
           for f in melspectrogram.onnx embedding_model.onnx hey_jarvis_v0.1.onnx; do [ -s $f ] || curl -fsSL -o $f $B/$f; done
-      - run: gradle assembleDebug --no-daemon
+      - run: gradle assembleDebug --no-daemon --stacktrace --warning-mode all
       - uses: actions/upload-artifact@v4
         with:
           name: jarvis-apk
